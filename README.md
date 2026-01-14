@@ -1,11 +1,25 @@
 # FastAPI ML Starter
 
-A minimal FastAPI backend to understand REST APIs and backend fundamentals.
+A beginner-friendly backend project to learn how machine learning systems are exposed through APIs.
 
 ## Features
+- FastAPI backend
 - Health check endpoint
-- Basic GET API
-- Auto-generated API docs
+- PostgreSQL integration
+- SQLAlchemy ORM
+- Data persistence via REST API
+
+## Tech Stack
+- Python
+- FastAPI
+- PostgreSQL
+- SQLAlchemy
+- Uvicorn
+
+## API Endpoints
+- GET `/health` → Check server status
+- POST `/log` → Store text data in database
+- GET `/logs` → Retrieve stored records
 
 ## How to Run
 ```bash
