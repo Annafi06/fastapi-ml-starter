@@ -1,12 +1,16 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
-
-from database import SessionLocal, engine
-import models, schemas, crud
-
-models.Base.metadata.create_all(bind=engine)
+from database import engine, SessionLocal
+from models import Base, PredictionLog
+import joblib
 
 app = FastAPI()
+
+Base.metadata.create_all(bind=engine)
+
+# Load ML artifacts
+model = joblib.load("model.pkl")
+vectorizer = joblib.load("vectorizer.pkl")
 
 def get_db():
     db = SessionLocal()
@@ -15,12 +19,20 @@ def get_db():
     finally:
         db.close()
 
-@app.post("/predict", response_model=schemas.PredictionResponse)
-def predict(data: schemas.PredictionCreate, db: Session = Depends(get_db)):
-    fake_result = "positive"
-    log = crud.create_log(db, data.input_text, fake_result)
-    return log
+@app.post("/predict")
+def predict(text: str, db: Session = Depends(get_db)):
+    X = vectorizer.transform([text])
+    prediction = model.predict(X)[0]
 
-@app.get("/logs")
-def read_logs(db: Session = Depends(get_db)):
-    return crud.get_logs(db)
+    log = PredictionLog(input_text=text)
+    db.add(log)
+    db.commit()
+
+    return {
+        "input": text,
+        "prediction": int(prediction)
+    }
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}

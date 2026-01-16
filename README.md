@@ -21,6 +21,12 @@ A beginner-friendly backend project to learn how machine learning systems are ex
 - POST `/log` → Store text data in database
 - GET `/logs` → Retrieve stored records
 
+## Machine Learning
+- Text classification model
+- Scikit-learn
+- Model served via FastAPI
+- Predictions handled through REST API
+
 ## How to Run
 ```bash
 pip install -r requirements.txt
