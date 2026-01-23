@@ -27,6 +27,16 @@ A beginner-friendly backend project to learn how machine learning systems are ex
 - Model served via FastAPI
 - Predictions handled through REST API
 
+## Docker
+
+This project can be run anywhere using Docker.
+
+### Build the image
+
+```bash
+docker build -t fastapi-ml-api .
+
+
 ## How to Run
 ```bash
 pip install -r requirements.txt
